@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plan Natation – 12 semaines</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <!-- iOS web app -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Natation 12S" />
+  <!-- Tu pourras changer ce fichier d’icône plus tard -->
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <style>
+    :root {
+      font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 16px;
+      color-scheme: light dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0c4069, #102333);
+      color: #fdfdfd;
+      min-height: 100vh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right)
+               env(safe-area-inset-bottom) env(safe-area-inset-left);
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      max-width: 600px;
+      width: 100%;
+      padding: 1rem 1rem 1.5rem;
+    }
+
+    header {
+      margin-bottom: 1rem;
+    }
+
+    .title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    .week-selector {
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .week-selector label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    select {
+      border-radius: 999px;
+      border: none;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.95rem;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      outline: none;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .summary {
+      font-size: 0.85rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.7rem;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sessions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    @media (min-width: 520px) {
+      .sessions {
+        flex-direction: row;
+      }
+    }
+
+    .card {
+      flex: 1;
+      border-radius: 0.9rem;
+      padding: 0.8rem 0.9rem;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .day {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      padding: 0.1rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25);
+      white-space: nowrap;
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.7;
+      margin-top: 0.1rem;
+    }
+
+    .text {
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .volume {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-top: 0.2rem;
+      text-align: right;
+    }
+
+    .footer-note {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title">Plan natation – 12 semaines</div>
+      <div class="subtitle">Objectif : bien-être, endurance, sensations de vitesse (sans compétition)</div>
+    </header>
+
+    <section class="week-selector">
+      <label for="weekSelect">Semaine :</label>
+      <select id="weekSelect">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12 – Test</option>
+      </select>
+    </section>
+
+    <section class="summary" id="weekSummary"></section>
+
+    <main>
+      <div class="sessions">
+        <article class="card" id="tuesdayCard">
+          <div class="card-header">
+            <div class="day" id="tuesdayDay"></div>
+            <div class="tag" id="tuesdayType"></div>
+          </div>
+          <div>
+            <div class="section-title">Échauffement</div>
+            <div class="text" id="tuesdayWarmup"></div>
+          </div>
+          <div>
+            <div class="section-title">Corps de séance</div>
+            <div class="text" id="tuesdayMain"></div>
+          </div>
+          <div>
+            <div class="section-title">Retour au calme</div>
+            <div class="text" id="tuesdayCooldown"></div>
+          </div>
+          <div class="volume" id="tuesdayVolume"></div>
+        </article>
+
+        <article class="card" id="saturdayCard">
+          <div class="card-header">
+            <div class="day" id="saturdayDay"></div>
+            <div class="tag" id="saturdayType"></div>
+          </div>
+          <div>
+            <div class="section-title">Échauffement</div>
+            <div class="text" id="saturdayWarmup"></div>
+          </div>
+          <div>
+            <div class="section-title">Corps de séance</div>
+            <div class="text" id="saturdayMain"></div>
+          </div>
+          <div>
+            <div class="section-title">Retour au calme</div>
+            <div class="text" id="saturdayCooldown"></div>
+          </div>
+          <div class="volume" id="saturdayVolume"></div>
+        </article>
+      </div>
+    </main>
+
+    <div class="footer-note">
+      <div>Astuce : sur iPhone, ouvre ceci dans Safari, puis <span class="pill">Partager ▸ Ajouter à l’écran d’accueil</span> pour en faire une “app”.</div>
+    </div>
+  </div>
+
+  <script>
+    // Données du plan sur 12 semaines
+    const plan = {
+      1: {
+        summary: "Reprise en douceur : retrouver les sensations, volume modéré, premiers sprints courts.",
+        tuesday: {
+          day: "Mardi",
+          type: "Piscine – 25 m",
+          warmup: "300 m nage facile (crawl/dos).",
+          main: "8×50 m crawl à allure modérée (R20\") + 2×25 m crawl sprint (R30\").",
+          cooldown: "100 m nage douce (dos ou brasse).",
+          volume: "Total ≈ 1 100 m"
+        },
+        saturday: {
+          day: "Samedi",
+          type: "Mer – 800 m",
+          warmup: "5' nage facile près du bord.",
+          main: "800 m en continu, allure confortable, focus technique et respiration.",
+          cooldown: "Finir en nage douce + étirements hors de l’eau.",
+          volume: "Total ≈ 800 m"
+        }
+      },
+      2: {
+        summary: "Léger up de volume, travail d’endurance de base + petites fractions rapides.",
+        tuesday: {
+          day: "Mardi",
+          type: "Piscine",
+          warmup: "400 m (200 crawl facile + 100 jambes + 100 éducatif crawl).",
+          main: "5×100 m crawl modéré (R15–20\") + 4×50 m crawl soutenu (~80 %, R30\").",
+          cooldown: "100 m nage facile.",
+          volume: "Total ≈ 1 200 m"
+        },
+        saturday: {
+          day: "Samedi",
+          type: "Mer",
+          warmup: "5' nage facile.",
+          main: "900 m en continu, allure confortable.",
+          cooldown: "Nage lente + étirements.",
+          volume: "Total ≈ 900 m"
+        }
+      },
+      3: {
+        summary: "Montée progressive de la distance, maintien de la technique sur pyramide.",
+        tuesday: {
+          day: "Mardi",
+          type: "Piscine",
+          warmup: "500 m (300 nage libre + 4×50 éducatifs variés).",
+          main: "Pyramide 50–100–150–200–150–100–50 m crawl modéré (repos 15–45\").",
+          cooldown: "100 m nage relâchée.",
+          volume: "Total ≈ 1 400 m"
+        },
+        saturday: {
+          day: "Samedi",
+          type: "Mer",
+          warmup: "5' nage lente.",
+          main: "1 000 m en continu, aisance respiratoire.",
+          cooldown: "50 m très doux + étirements.",
+          volume: "Total ≈ 1 000 m"
+        }
+      },
+      4: {
+        summary: "Endurance + variations d’allure sur 100 m. Volume supérieur.",
+        tuesday: {
+          day: "Mardi",
+          type: "Piscine",
+          warmup: "500 m (200 crawl + 100 dos + 4×50 éducatifs appuis/glisse).",
+          main: "10×100 m crawl : 1 modéré / 1 soutenu (R20\", +1' à mi-série si besoin).",
+          cooldown: "100 m nage très douce.",
+          volume: "Total ≈ 1 600 m"
+        },
+        saturday: {
+          day: "Samedi",
+          type: "Mer",
+          warmup: "5–10' nage facile.",
+          main: "1 100 m continu, légère accélération sur les 100 derniers m.",
+          cooldown: "Nage douce + étirements.",
+          volume: "Total ≈ 1 100 m"
+        }
+      },
+      5: {
+        summary: "Bloc vitesse plus marqué, tout en gardant un bon volume.",
+        tuesday: {
+          day: "Mardi",
+          type: "Piscine",
+          warmup: "500 m (200 crawl + 100 jambes + 4×50 technique/nage souple).",
+          main: "Bloc 1 : 5×100 m modéré (R15\"). Bloc 2 : 2×(4×50 m rapide ~90 %, R20\", R1' entre séries).",
+          cooldown: "200 m nage facile (crawl/dos).",
+          volume: "Total ≈ 1 600 m"
+        },
+        saturday: {
+          day: "Samedi",
+          type: "Mer",
+          warmup: "5' nage tranquille.",
+          main: "1 200 m continu, derniers 200 m plus rapides.",
+          cooldown: "Brasse douce + étirements.",
+          volume: "Total ≈ 1 200 m"
+        }
+      },
+      6: {
+        summary: "Travail d’endurance sur 200 m, renforcement de la capacité aérobie.",
+        tuesday: {
+          day: "Mardi",
+          type: "Piscine",
+          warmup: "500 m (200 crawl + 100 éduc + 4×50 progressifs).",
+          main: "5×200 m crawl modéré (R30\"), accélération légère sur les 50 derniers m.",
+          cooldown: "200 m nage facile (4×50 dos/brasse).",
+          volume: "Total ≈ 1 700 m"
+        },
+        saturday: {
+          day: "Samedi",
+          type: "Mer",
+          warmup: "5' nage libre facile.",
+          main: "1 300 m continu, rythme régulier.",
+          cooldown: "50–100 m très doux + étirements.",
+          volume: "Total ≈ 1 300 m"
+        }
+      },
+      7: {
+        summary: "Bloc vitesse structuré sur 50 m, récupération active, cardio qui monte.",
+        tuesday: {
+          day: "Mardi",
+          type: "Piscine",
+          warmup: "500 m (300 libre + 4×50 : 2 dos/brasse, 2 crawl progressifs).",
+          main: "4×(3×50 m crawl rapide ~85 % + 1×50 m nage lente), R10\" entre 50, R30\" entre séries.",
+          cooldown: "200 m nage lente au choix.",
+          volume: "Total ≈ 1 700 m"
+        },
+        saturday: {
+          day: "Samedi",
+          type: "Mer",
+          warmup: "5–10' nage facile.",
+          main: "1 400 m continu, 2e moitié légèrement plus rapide.",
+          cooldown: "Nage lente + hydratation + étirements.",
+          volume: "Total ≈ 1 400 m"
+        }
+      },
+      8: {
+        summary: "Ladder intensif : mélange endurance + vitesse. Plus long en mer.",
+        tuesday: {
+          day: "Mardi",
+          type: "Piscine",
+          warmup: "600 m (300 crawl + 4×50 éduc + 100 progressif).",
+          main: "Ladder : 200 modéré + 4×50 rapide, 150 modéré + 3×50 rapide, 100 modéré + 2×50 rapide, 50 modéré + 50 rapide (R~20\").",
+          cooldown: "200 m nage facile.",
+          volume: "Total ≈ 1 800 m"
+        },
+        saturday: {
+          day: "Samedi",
+          type: "Mer",
+          warmup: "5' nage aisée.",
+          main: "1 500 m continu, allure modérée.",
+          cooldown: "100 m très doux + récupération tranquille.",
+          volume: "Total ≈ 1 500 m"
+        }
+      },
+      9: {
+        summary: "Gros bloc de 100 m soutenus + sprints. Endurance mer proche du mile.",
+        tuesday: {
+          day: "Mardi",
+          type: "Piscine",
+          warmup: "500 m (200 crawl + 100 pull/poings fermés + 4×50 progressifs).",
+          main: "2×(5×100 m crawl soutenu ~85 %, R15\") + 2×50 m sprint (R45\").",
+          cooldown: "200 m nage facile.",
+          volume: "Total ≈ 2 000 m"
+        },
+        saturday: {
+          day: "Samedi",
+          type: "Mer",
+          warmup: "3–5' nage légère.",
+          main: "1 600 m continu, rythme soutenu.",
+          cooldown: "1–2' nage douce + étirements.",
+          volume: "Total ≈ 1 600 m"
+        }
+      },
+      10: {
+        summary: "Accent très marqué sur la vitesse pure en piscine, volume solide en mer.",
+        tuesday: {
+          day: "Mardi",
+          type: "Piscine",
+          warmup: "400 m (200 crawl + 100 dos + 100 jambes).",
+          main: "4×100 m modéré (R15\") + 8×50 m (25 sprint / 25 récup lente, R15\") + 4×25 m sprint max (R45–60\").",
+          cooldown: "200 m nage très douce.",
+          volume: "Total ≈ 1 500 m"
+        },
+        saturday: {
+          day: "Samedi",
+          type: "Mer",
+          warmup: "5' nage facile.",
+          main: "1 700 m continu, avec 3–4 accélérations de 20\" réparties.",
+          cooldown: "Fin très douce + étirements épaules/nuque.",
+          volume: "Total ≈ 1 700 m"
+        }
+      },
+      11: {
+        summary: "Semaine lourde : 100 m rapides à haute intensité + plus longue distance en mer.",
+        tuesday: {
+          day: "Mardi",
+          type: "Piscine",
+          warmup: "400 m libre variée (inclut 4×25 progressifs).",
+          main: "4×100 m modéré (R15\") + 4×100 m très rapide ~90 % (R20\", R1' entre blocs).",
+          cooldown: "200 m nage relâchée (4×50 toutes nages).",
+          volume: "Total ≈ 1 500 m"
+        },
+        saturday: {
+          day: "Samedi",
+          type: "Mer",
+          warmup: "5' nage progressive.",
+          main: "1 800 m continu, allure soutenue, accélération possible sur les 100 derniers m.",
+          cooldown: "Nage lente + étirements complets.",
+          volume: "Total ≈ 1 800 m"
+        }
+      },
+      12: {
+        summary: "Semaine de test : mesure de la vitesse sur 50 m + plus grande distance en mer (2 000 m).",
+        tuesday: {
+          day: "Mardi",
+          type: "Piscine – Test",
+          warmup: "400 m nage aisée + mobilisation épaules.",
+          main: "2×50 m rapides (~90 %, R30\") puis 1×50 m crawl CHRONO à 100 % (objectif &lt; 40\").",
+          cooldown: "200 m nage facile + quelques longueurs très douces selon envie.",
+          volume: "Total ≈ 1 000 m"
+        },
+        saturday: {
+          day: "Samedi",
+          type: "Mer",
+          warmup: "5–10' nage très tranquille.",
+          main: "2 000 m continu : départ prudent, rythme stable, accélération éventuelle sur les 200 derniers m.",
+          cooldown: "Nage douce près du bord + étirements globaux.",
+          volume: "Total ≈ 2 000 m"
+        }
+      }
+    };
+
+    function renderWeek(week) {
+      const w = plan[week];
+      if (!w) return;
+
+      document.getElementById("weekSummary").textContent = w.summary;
+
+      const t = w.tuesday;
+      document.getElementById("tuesdayDay").textContent = t.day;
+      document.getElementById("tuesdayType").textContent = t.type;
+      document.getElementById("tuesdayWarmup").textContent = t.warmup;
+      document.getElementById("tuesdayMain").textContent = t.main;
+      document.getElementById("tuesdayCooldown").textContent = t.cooldown;
+      document.getElementById("tuesdayVolume").textContent = t.volume;
+
+      const s = w.saturday;
+      document.getElementById("saturdayDay").textContent = s.day;
+      document.getElementById("saturdayType").textContent = s.type;
+      document.getElementById("saturdayWarmup").textContent = s.warmup;
+      document.getElementById("saturdayMain").textContent = s.main;
+      document.getElementById("saturdayCooldown").textContent = s.cooldown;
+      document.getElementById("saturdayVolume").textContent = s.volume;
+    }
+
+    const select = document.getElementById("weekSelect");
+    select.addEventListener("change", () => {
+      renderWeek(select.value);
+    });
+
+    // Initialisation : semaine 1
+    renderWeek("1");
+  </script>
+</body>
+</html>
